@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Drop Alem — бесплатный небольшой инструмент для систематизации аирдропов: проекты, активности, календарь и заметки.">
+<title>Drop Alem — держи свои аирдропы под контролем</title>
+<style>
+:root{--bg:#0b0e18;--panel:#151c2b;--panel2:#1c2638;--line:#2c3950;--text:#f2f5ff;--muted:#a5b0c5;--violet:#a695ff;--cyan:#62dfd0;--green:#78e0b0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% -10%,#39316b 0,transparent 34%),radial-gradient(ellipse at 4% 45%,#173c48 0,transparent 30%),var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.2px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--cyan));display:grid;place-items:center;color:#111827;font-weight:900;font-size:20px}
+.navlinks{display:flex;gap:26px;color:var(--muted);font-size:14px}.navlinks a:hover{color:white}
+.hero{padding:88px 0 70px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #a695ff55;background:#a695ff12;color:#d8d0ff;padding:7px 12px;border-radius:99px;font-size:13px;font-weight:700}
+h1{font-size:clamp(42px,6vw,68px);line-height:1.08;letter-spacing:-2.5px;margin:22px 0 20px}h1 span{background:linear-gradient(90deg,#b7aaff,#62dfd0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:570px;margin:0 0 28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:12px;font-weight:800;font-size:15px;transition:.2s}.primary{background:linear-gradient(110deg,#a695ff,#71d9d2);color:#111827;box-shadow:0 10px 30px #8f80ff2c}.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}.secondary{border:1px solid var(--line);background:#ffffff08;color:var(--text)}.secondary:hover{background:#ffffff12}
+.note{font-size:12px;color:#8794aa;margin-top:14px}
+.preview{background:linear-gradient(145deg,#202943,#121927);border:1px solid #62708c55;border-radius:22px;padding:15px;box-shadow:0 28px 90px #0008;transform:rotate(1deg)}
+.windowbar{display:flex;gap:6px;padding:5px 5px 13px}.dot{width:8px;height:8px;border-radius:50%;background:#71809b}.screen{background:#0e1421;border:1px solid #33415a;border-radius:14px;padding:18px}
+.screenhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;font-size:13px;color:#dfe6f8}.pill{font-size:10px;padding:4px 8px;border-radius:99px;background:#78e0b022;color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{padding:12px;background:#1a2435;border:1px solid #2c3b52;border-radius:10px}.stat b{font-size:22px;display:block}.stat small{color:#93a1b9;font-size:10px}
+.project{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;margin-top:9px;background:#192335;border:1px solid #2c3b52;border-radius:10px;font-size:12px}.project span:last-child{color:var(--cyan);font-size:10px}
+.section{padding:66px 0}.sectionhead{text-align:center;max-width:680px;margin:0 auto 34px}.kicker{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.section h2{font-size:clamp(30px,4vw,42px);letter-spacing:-1px;line-height:1.15;margin:10px 0 12px}.sectionhead p{color:var(--muted);margin:0}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.feature{padding:22px;background:linear-gradient(145deg,#1a2435,#121927);border:1px solid var(--line);border-radius:16px}.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:#a695ff18;margin-bottom:15px}.feature h3{margin:0 0 7px;font-size:17px}.feature p{margin:0;color:var(--muted);font-size:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}.list{display:grid;gap:14px}.listitem{display:flex;gap:13px;align-items:flex-start}.check{flex:0 0 25px;height:25px;border-radius:8px;background:#78e0b01c;color:var(--green);display:grid;place-items:center;font-weight:900}.listitem b{display:block;margin-bottom:2px}.listitem p{margin:0;color:var(--muted);font-size:14px}
+.callout{padding:28px;border:1px solid #a695ff44;border-radius:18px;background:linear-gradient(130deg,#a695ff15,#62dfd00c)}.callout h3{font-size:23px;margin:0 0 8px}.callout p{margin:0;color:var(--muted)}
+.download{padding:60px 0 80px}.downloadbox{text-align:center;padding:48px 24px;border:1px solid #53617a66;border-radius:24px;background:radial-gradient(ellipse at 50% 0%,#a695ff23,transparent 55%),#151d2c}.downloadbox h2{font-size:clamp(30px,4vw,42px);margin:0 0 10px}.downloadbox p{color:var(--muted);max-width:650px;margin:0 auto 25px}.downloadbox .actions{justify-content:center}.downloadbox .note{margin-top:18px}
+footer{border-top:1px solid #ffffff14;padding:25px 0;color:#8491a7;font-size:13px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:60px 0;gap:35px}.preview{max-width:600px;width:100%;margin:auto}.features{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.navlinks{gap:14px}}
+@media(max-width:540px){.wrap{width:min(100% - 28px,1120px)}nav{height:65px}.navlinks a:not(:last-child){display:none}h1{letter-spacing:-1.7px}.lead{font-size:16px}.features{grid-template-columns:1fr}.section{padding:48px 0}.downloadbox{padding:34px 18px}.btn{width:100%}.actions{width:100%}.stats{gap:6px}.stat{padding:9px}.stat b{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="brand" href="#"><span class="mark">D</span><span>Drop Alem</span></a><div class="navlinks"><a href="#features">Возможности</a><a href="#how">Как использовать</a><a href="#download">Скачать</a><a href="#support">Поддержать</a></div></nav>
+<main>
+<section class="hero">
+<div>
+<div class="eyebrow">✦ Бесплатный небольшой инструмент</div>
+<h1>Аирдропы под контролем.<br><span>Без хаоса в заметках.</span></h1>
+<p class="lead">Drop Alem помогает собрать работу с аирдропами в одном месте: проекты, активности, дедлайны и важные записи. Меньше путаницы — больше порядка.</p>
+<div class="actions"><a class="btn primary" href="Drop-Alem-app.zip" download>↓ Скачать Drop Alem</a><a class="btn secondary" href="#features">Посмотреть возможности</a></div>
+<div class="note">Бесплатно · Личный инструмент · Данные хранятся в браузере</div>
+</div>
+<div class="preview" aria-label="Иллюстрация интерфейса Drop Alem">
+<div class="windowbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+<div class="screen">
+<div class="screenhead"><b>▦ Drop Alem / Обзор</b><span class="pill">Рабочее пространство</span></div>
+<div class="stats"><div class="stat"><b>10</b><small>ПРОЕКТОВ В ПРИМЕРЕ</small></div><div class="stat"><b>5</b><small>ЗАПИСЕЙ</small></div><div class="stat"><b>1</b><small>КАЛЕНДАРЬ</small></div></div>
+<div class="project"><span>🟣 NeoSoul Ai</span><span>Завершён</span></div>
+<div class="project"><span>🔵 Проекты и активности</span><span>В работе</span></div>
+<div class="project"><span>📝 Важные записи</span><span>Заметки</span></div>
+<div class="project"><span>📅 Календарь</span><span>Дедлайны</span></div>
+</div>
+</div>
+</section>
+<section class="section" id="support">
+  <div class="callout">
+    <div class="kicker">Поддержать проект</div>
+    <h3>Помоги Drop Alem развиваться 💜</h3>
+    <p>Если инструмент оказался полезным, ты можешь поддержать его развитие небольшим донатом в Ethereum.</p>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px">
+      <code id="donate-address" style="overflow-wrap:anywhere;background:#0e1421;border:1px solid #33415a;padding:12px 14px;border-radius:10px;color:#c9c1ff">0xE98EE463BBf647D57de3003b88De793dd4ff94b8</code>
+      <button class="btn secondary" type="button" onclick="navigator.clipboard.writeText('0xE98EE463BBf647D57de3003b88De793dd4ff94b8').then(()=>{this.textContent='Скопировано ✓'}).catch(()=>{this.textContent='Скопируй адрес вручную'})">Копировать адрес</button>
+    </div>
+    <div class="note">Сеть: Ethereum · Перед отправкой внимательно проверь адрес и сеть.</div>
+  </div>
+</section>
+
+<section class="section" id="features">
+<div class="sectionhead"><div class="kicker">Всё в одном месте</div><h2>Простой порядок в твоих аирдропах</h2><p>Не нужно держать десятки вкладок и разрозненных заметок. Основные вещи собраны в одном рабочем пространстве.</p></div>
+<div class="features">
+<article class="feature"><div class="ico">🗂️</div><h3>Список проектов</h3><p>Собирай проекты в одном списке, добавляй категории, статусы, сети, ссылки и описания.</p></article>
+<article class="feature"><div class="ico">⚡</div><h3>Активности и задачи</h3><p>Записывай активности по каждому проекту и отмечай, что уже сделано.</p></article>
+<article class="feature"><div class="ico">📅</div><h3>Календарь</h3><p>Следи за дедлайнами и запланированными активностями, чтобы ничего не упустить.</p></article>
+<article class="feature"><div class="ico">📝</div><h3>Записная книга</h3><p>Храни важные мысли, ссылки, цитаты и личные напоминания в отдельных записях.</p></article>
+</div>
+</section>
+<section class="section" id="how">
+<div class="split">
+<div><div class="kicker">Быстрый старт</div><h2>Начни с примера или заполни всё сам</h2><p style="color:var(--muted)">В комплекте можно использовать пример резервной копии, чтобы посмотреть, как устроено рабочее пространство и как выглядят заполненные проекты.</p></div>
+<div class="list">
+<div class="listitem"><span class="check">✓</span><div><b>Скачай приложение</b><p>Распакуй архив и открой файл index.html в браузере.</p></div></div>
+<div class="listitem"><span class="check">✓</span><div><b>Импортируй пример</b><p>Скачай архив с примером бекапа, распакуй его и выбери файл drop-alem-backup.json в настройках приложения.</p></div></div>
+<div class="listitem"><span class="check">✓</span><div><b>Добавляй свои проекты</b><p>Создавай собственный список, активности, записи и даты.</p></div></div>
+<div class="listitem"><span class="check">✓</span><div><b>Делай резервные копии</b><p>Экспортируй свои данные в JSON и импортируй их при необходимости.</p></div></div>
+</div>
+</div>
+<div class="callout" style="margin-top:35px"><h3>Твои данные — под твоим контролем</h3><p>Приложение сохраняет данные в локальном хранилище браузера. Для переноса или сохранения используй экспорт JSON. Не очищай данные браузера без предварительной резервной копии.</p></div>
+</section>
+<section class="download" id="download"><div class="downloadbox"><div class="kicker">Попробуй бесплатно</div><h2>Наведи порядок в своих аирдропах</h2><p>Скачай Drop Alem и начни вести проекты, активности, календарь и заметки в одном месте. Архив с примером резервной копии находится внутри комплекта.</p><div class="actions"><a class="btn primary" href="Drop-Alem-app.zip" download>↓ Скачать приложение</a><a class="btn secondary" href="drop-alem-backup.zip" download>↓ Скачать пример бекапа</a></div><div class="note">Бекап можно скачать отдельно и импортировать в приложение после распаковки архива.</div></div></section>
+
+
+</main>
+<footer><div class="foot"><span>© Drop Alem — небольшой инструмент для порядка в аирдропах.</span><span>Бесплатно · Без регистрации</span></div></footer>
+</div>
+</body></html>
